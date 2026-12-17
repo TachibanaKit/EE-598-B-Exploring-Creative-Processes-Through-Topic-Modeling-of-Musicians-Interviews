@@ -25,25 +25,24 @@ The table follows the order of the report. Several notebooks compare multiple se
 
 | Notebook | Purpose and settings used in the report | Report location |
 | --- | --- | --- |
-| `kMeans (3).ipynb` | Compare 2–14 clusters using silhouette scores. Inspect the 11-cluster fit after reducing TF-IDF features to 20 dimensions. | Table II |
-| `LDA (1).ipynb` | Fit LDA to word counts. Use the nine-topic fit from the coherence sweep and count each segment under its highest-probability topic. | Table II, Fig. 2 |
-| `LSA (1).ipynb` | Apply truncated SVD to TF-IDF features. Inspect the eight-component solution for connections between topics. | Tables II–III |
-| `NMF (1).ipynb` | Fit eight nonnegative components to the same TF-IDF representation. Compare guitar and drum vocabulary with LSA. | Tables II–III |
+| `kMeans.ipynb` | Compare 2–14 clusters using silhouette scores. Inspect the 11-cluster fit after reducing TF-IDF features to 20 dimensions. | Table II |
+| `LDA.ipynb` | Fit LDA to word counts. Use the nine-topic fit from the coherence sweep and count each segment under its highest-probability topic. | Table II, Fig. 2 |
+| `LSA.ipynb` | Apply truncated SVD to TF-IDF features. Inspect the eight-component solution for connections between topics. | Tables II–III |
+| `NMF.ipynb` | Fit eight nonnegative components to the same TF-IDF representation. Compare guitar and drum vocabulary with LSA. | Tables II–III |
 | `BERTopic.ipynb` | Cluster MiniLM embeddings and examine keywords, outliers, and the topic hierarchy. The eight broader themes reflect interpretation of the clusters. | Tables II and IV |
-| `Song_Exploder_ZeroShot_100_Colab_CSV.ipynb` | Compare cosine similarity, standard NLI, and raw NLI on 100 segments. Inspect per-theme scores and classification disagreements. | Tables V–VI, Section IV |
+| `ZeroShotClassification.ipynb` | Compare cosine similarity, standard NLI, and raw NLI on 100 segments. Inspect per-theme scores and classification disagreements. | Tables V–VI, Section IV |
 
 **Run selection:** For LDA, use the sweep with `random_state=42`. The saved BERTopic notebook includes an exploratory run with 11 topics. The report describes a different run with 86 topics and 1,304 outliers.
 
 ## Zero-shot evaluation
 
-The notebook samples 100 segments with seed 42. Keep the input rows in their original order to reproduce the sample.
+The notebook samples 100 segments. Keep the input rows in their original order to reproduce the sample.
 
-1. Export `Label_Codebook.csv` and the blank `Human_Annotation_100.csv` template. The codebook contains seven themes plus **Other**.
-2. Run all three classifiers to generate `ZeroShot_100_Results.csv`.
-3. At the final upload prompt, supply a **completed** annotation CSV. Check that each `sample_id` matches the same passage and has one valid `human_label`.
-4. Compare `ZeroShot_100_Evaluation.csv` with Table V and the standard NLI classification report with Table VI.
+1. Run all three classifiers to generate `ZeroShot_100_Results.csv`.
+2. At the final upload prompt, supply a **completed** annotation CSV. Check that each `sample_id` matches the same passage and has one valid `human_label`.
+3. Compare `ZeroShot_100_Evaluation.csv` with Table V and the standard NLI classification report with Table VI.
 
-The reference file `LLM_Annotation_100(1).csv` uses the column name `human_label`. Against those labels, standard NLI matched 60 of 100 segments, raw NLI matched 55, and cosine similarity matched 41.
+Against those labels, standard NLI matched 60 of 100 segments, raw NLI matched 55, and cosine similarity matched 41.
 
 ## Rebuild the segment file
 
