@@ -52,15 +52,15 @@ Place the three Python scripts beside `song_exploder_raw.xlsx` and run the comma
 python -m pip install numpy pandas scikit-learn sentence-transformers
 
 # 1. Clean transcripts and identify speakers.
-python 01_data_cleaning_v5.py --input song_exploder_raw.xlsx --output-dir clean
+python data_cleaning.py --input song_exploder_raw.xlsx --output-dir clean
 
 # 2. Split long passages and merge semantically similar neighboring units.
-python 02_semantic_segmentation.py \
+python semantic_segmentation.py \
   --input clean/cleaned_interviews.csv --output-dir segments \
   --merge-threshold 0.40 --short-relax 0.15 --min-words 65 --max-words 250
 
 # 3. Compare short passages with both neighbors and filter by length.
-python 03_short_segment_merging.py \
+python short_segment_merging.py \
   --input segments/semantic_segments.csv \
   --base-units segments/base_units.csv --output-dir refined \
   --target-words 30 --model-min-words 30 --max-words 250
